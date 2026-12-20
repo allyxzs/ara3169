@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3169 · Break &amp; Posture Reminders</title>
+<meta name="description" content="A gentle timer for breaks, stretching and posture.">
+<style>:root{--bg:#0d2417;--a1:#4ade80;--a2:#fbbf24;--ink:#f0fdf4;--paper:#173a26}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="scroll">
+<header>
+<div class="icon" aria-hidden="true">🧘 🌿</div>
+<p class="kicker">ARA 3169 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3169"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3169", "num": 3169, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Break & Posture Reminders", "pt": "Lembrete de Pausas e Postura", "es": "Recordatorio de Pausas y Postura"}, "tagline": {"en": "A gentle timer for breaks, stretching and posture.", "pt": "Um timer suave para pausas, alongamento e postura.", "es": "Un temporizador suave para pausas, estiramientos y postura."}, "group": {"en": "Habits & Health", "pt": "Hábitos e saúde", "es": "Hábitos y salud"}, "tips": {"en": ["Small daily records beat perfect plans.", "Look at weekly averages, not single days.", "Gentle reminders work better than guilt."], "pt": ["Registros diários pequenos vencem planos perfeitos.", "Olhe as médias semanais, não dias isolados.", "Lembretes suaves funcionam melhor que culpa."], "es": ["Los registros diarios pequeños vencen a los planes perfectos.", "Mira los promedios semanales, no días aislados.", "Los recordatorios suaves funcionan mejor que la culpa."]}, "toolTitle": {"en": "Break and posture reminder", "pt": "Lembrete de pausas e postura", "es": "Recordatorio de pausas y postura"}, "toolDesc": {"en": "A work/break timer with rotating stretch and posture suggestions.", "pt": "Timer de trabalho/pausa com sugestões rotativas de alongamento e postura.", "es": "Temporizador de trabajo/pausa con sugerencias rotativas de estiramiento y postura."}, "toolJs": "\nconst STR={\nen:{work:\"Work (minutes)\",brk:\"Break (minutes)\",start:\"Start\",pause:\"Pause\",reset:\"Reset\",working:\"Working\",onBreak:\"Break time\",doneToday:\"breaks taken today\",sound:\"Sound when a phase ends\",suggestion:\"Try this:\",presets:\"Presets\",tips:[\"Roll your shoulders slowly, 5 times each way.\",\"Stand up and stretch your arms overhead.\",\"Look at something far away for 20 seconds.\",\"Gently tilt your head side to side.\",\"Walk around and get a glass of water.\",\"Sit tall: feet flat, shoulders relaxed, screen at eye level.\",\"Stretch your wrists and fingers.\",\"Take five slow, deep breaths.\"]},\npt:{work:\"Trabalho (minutos)\",brk:\"Pausa (minutos)\",start:\"Iniciar\",pause:\"Pausar\",reset:\"Reiniciar\",working:\"Trabalhando\",onBreak:\"Hora da pausa\",doneToday:\"pausas feitas hoje\",sound:\"Som ao fim de cada fase\",suggestion:\"Experimente:\",presets:\"Predefinições\",tips:[\"Gire os ombros devagar, 5 vezes para cada lado.\",\"Levante-se e estique os braços acima da cabeça.\",\"Olhe para algo distante por 20 segundos.\",\"Incline a cabeça suavemente de um lado para o outro.\",\"Caminhe um pouco e pegue um copo de água.\",\"Sente-se ereto: pés no chão, ombros relaxados, tela na altura dos olhos.\",\"Alongue pulsos e dedos.\",\"Respire fundo e devagar cinco vezes.\"]},\nes:{work:\"Trabajo (minutos)\",brk:\"Pausa (minutos)\",start:\"Iniciar\",pause:\"Pausar\",reset:\"Reiniciar\",working:\"Trabajando\",onBreak:\"Hora de la pausa\",doneToday:\"pausas hechas hoy\",sound:\"Sonido al final de cada fase\",suggestion:\"Prueba esto:\",presets:\"Preajustes\",tips:[\"Gira los hombros despacio, 5 veces hacia cada lado.\",\"Levántate y estira los brazos sobre la cabeza.\",\"Mira algo lejano durante 20 segundos.\",\"Inclina la cabeza suavemente de un lado a otro.\",\"Camina un poco y toma un vaso de agua.\",\"Siéntate erguido: pies en el suelo, hombros relajados, pantalla a la altura de los ojos.\",\"Estira muñecas y dedos.\",\"Respira hondo y despacio cinco veces.\"]}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet cfg=null;try{cfg=JSON.parse(localStorage.getItem(NS+\"cfg\")||\"null\")}catch(e){}\nconst todayKey=new Date().toISOString().slice(0,10);\nif(!cfg)cfg={work:25,brk:5,sound:true,count:0,countDate:todayKey};\nif(cfg.countDate!==todayKey){cfg.count=0;cfg.countDate=todayKey}\nlet phase=\"work\",remaining=cfg.work*60,timer=null,tipIdx=cfg.count%s.tips.length;\nel.innerHTML=`<div class=\"grid2\">\n<label>${s.work}<input type=\"number\" id=\"work\" min=\"1\" max=\"180\"><\/label>\n<label>${s.brk}<input type=\"number\" id=\"brk\" min=\"1\" max=\"60\"><\/label><\/div>\n<div class=\"row\"><span>${s.presets}:<\/span>\n<button type=\"button\" class=\"ghost\" data-preset=\"25,5\">25/5<\/button>\n<button type=\"button\" class=\"ghost\" data-preset=\"50,10\">50/10<\/button>\n<label class=\"chip\"><input type=\"checkbox\" id=\"sound\"> ${s.sound}<\/label><\/div>\n<p class=\"big mono\" id=\"clock\" aria-live=\"polite\"><\/p>\n<p><span class=\"chip\" id=\"phase\"><\/span> <span class=\"chip\" id=\"count\"><\/span><\/p>\n<div class=\"bar\"><span id=\"fill\"><\/span><\/div>\n<div class=\"row\"><button type=\"button\" id=\"start\">${s.start}<\/button>\n<button type=\"button\" class=\"ghost\" id=\"pause\">${s.pause}<\/button>\n<button type=\"button\" class=\"ghost\" id=\"reset\">${s.reset}<\/button><\/div>\n<p class=\"card\" id=\"tip\"><\/p>`;\nconst $=id=>el.querySelector(\"#\"+id);\n$(\"work\").value=cfg.work;$(\"brk\").value=cfg.brk;$(\"sound\").checked=!!cfg.sound;\nfunction save(){localStorage.setItem(NS+\"cfg\",JSON.stringify(cfg))}\nfunction total(){return (phase===\"work\"?cfg.work:cfg.brk)*60}\nfunction render(){\n const m=Math.floor(remaining/60),sec=remaining%60;\n $(\"clock\").textContent=String(m).padStart(2,\"0\")+\":\"+String(sec).padStart(2,\"0\");\n $(\"phase\").textContent=phase===\"work\"?s.working:s.onBreak;\n $(\"count\").textContent=cfg.count+\" \"+s.doneToday;\n $(\"fill\").style.width=(total()?remaining/total()*100:0)+\"%\";\n $(\"tip\").innerHTML=phase===\"break\"?`<strong>${esc(s.suggestion)}<\/strong> ${esc(s.tips[tipIdx%s.tips.length])}`:\"\";\n}\nfunction beep(){\n if(!cfg.sound)return;\n try{\n  const ctx=new (window.AudioContext||window.webkitAudioContext)();\n  const osc=ctx.createOscillator(),gain=ctx.createGain();\n  osc.frequency.value=880;gain.gain.value=0.08;\n  osc.connect(gain);gain.connect(ctx.destination);\n  osc.start();osc.stop(ctx.currentTime+0.35);\n }catch(e){}\n}\nfunction stopTimer(){if(timer)clearInterval(timer);timer=null}\nfunction tick(){\n remaining--;\n if(remaining<0){\n  beep();\n  if(phase===\"work\"){phase=\"break\";cfg.count++;tipIdx=cfg.count%s.tips.length;save()}\n  else phase=\"work\";\n  remaining=total();\n }\n render();\n}\n$(\"start\").onclick=()=>{if(!timer)timer=setInterval(tick,1000)};\n$(\"pause\").onclick=stopTimer;\n$(\"reset\").onclick=()=>{stopTimer();phase=\"work\";remaining=total();render()};\nfunction applyCfg(){\n cfg.work=Math.max(1,parseInt($(\"work\").value,10)||25);\n cfg.brk=Math.max(1,parseInt($(\"brk\").value,10)||5);\n cfg.sound=$(\"sound\").checked;save();\n stopTimer();phase=\"work\";remaining=total();render();\n}\n$(\"work\").onchange=applyCfg;$(\"brk\").onchange=applyCfg;\n$(\"sound\").onchange=()=>{cfg.sound=$(\"sound\").checked;save()};\nel.querySelectorAll(\"[data-preset]\").forEach(b=>b.onclick=()=>{\n const [w,br]=b.dataset.preset.split(\",\").map(Number);\n $(\"work\").value=w;$(\"brk\").value=br;applyCfg();\n});\nsave();render();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
